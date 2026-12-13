@@ -23,6 +23,25 @@ int main(void)
     CHECK(!gr_pause_legend_shown(1, 1, 0));
     CHECK(gr_pause_legend_shown(1, 1, 1));
     CHECK(!gr_pause_legend_shown(1, 2, 1));
+    /* pause pictures: on one console, the pauser is always the player here */
+    for (pauser = 0; pauser < 4; pauser++) {
+        CHECK(gr_pause_shot_allowed(0, 0, 0, pauser));
+    }
+    /* Slippi online play (not a group) has no pause pictures */
+    CHECK(!gr_pause_shot_allowed(1, 0, 0, 0));
+    CHECK(!gr_pause_shot_allowed(1, 0, 1, 1));
+    /* in a group match (on the online match) only the pausing port's console takes them */
+    for (me = 0; me < 4; me++) {
+        for (pauser = 0; pauser < 4; pauser++) {
+            CHECK(gr_pause_shot_allowed(1, 1, me, pauser) == (me == pauser));
+        }
+    }
+    /* they follow the legend: a console that shows the Z legend is the one that can shoot */
+    for (me = 0; me < 4; me++) {
+        for (pauser = 0; pauser < 4; pauser++) {
+            CHECK(gr_pause_shot_allowed(1, 1, me, pauser) == gr_pause_legend_shown(1, me, pauser));
+        }
+    }
     if (failures == 0) {
         printf("group_match: ok\n");
     }

@@ -54,7 +54,8 @@ FIXES = {
          'void lbCardNew_AllocWorkArea(void)\n{\n', 1),
     ],
     # The memory card copy's icons are loaded once, into memory of the
-    # port's own, not into Melee's heap (again in every match).
+    # port's own, not into Melee's heap (again in every match; in a group,
+    # only the shooter's heap would change).
     'melee/lb/lbsnap.c': [
         ('void lbSnap_8001E27C(void)\n{\n',
          '#include <melee/lb/lbfile.h>\n'

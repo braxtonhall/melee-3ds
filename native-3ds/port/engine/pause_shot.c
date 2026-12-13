@@ -12,6 +12,7 @@
 #include <sysdolphin/baselib/jobj.h>
 #include <sysdolphin/baselib/mobj.h>
 #include <sysdolphin/baselib/tobj.h>
+#include <group_engine.h>
 #include "pause_shot_state.h"
 #include "shoot_label.h"
 /* Pictures from the pause screen (Z, or the bottom screen's button), and a
@@ -111,8 +112,14 @@ static u8 overlay(VsSceneController* c)
 void mp_pause_shot_paused(VsSceneController* c, int flag)
 {
     if (!gm_GetDbPauseFlag(flag) || c->unk_3 != 0 || !shot_allowed(c, flag)) return;
-    /* Only the pauser takes pictures, as only they move the camera and unpause. */
-    unsigned trigger = mp_platform_shot_poll(!c->start.x3_2, (u8) c->pauser);
+    /* Only the pauser takes pictures, as only they move the camera and
+     * unpause: in a group, only on the console that plays the pausing port
+     * (the console that shows the Z legend; rule: gr_pause_shot_allowed). Asking
+     * native for a trigger is what shows the bottom screen's button, so the
+     * other consoles never show it. Slippi online play (a group match also
+     * runs on it) has no pause. */
+    unsigned mine = mp_group_pause_shot(c->pauser);
+    unsigned trigger = mine ? mp_platform_shot_poll(!c->start.x3_2, (u8) c->pauser) : 0;
     unsigned actions = mp_shot_paused_frame(&shot, trigger);
     if (actions & MP_SHOT_HIDE) {
         overlay_pauser = c->pauser;
