@@ -45,6 +45,8 @@ void mp_group_release_pause(unsigned mask, int frame, int normal, void* pads);
 int mp_group_pause_legend(int pauser);
 /* 1 during a group match (on Slippi's online match, online.c). */
 int mp_group_in_match(void);
+/* Pause pictures (port/engine/pause_shot.c): 1 when this console may take one during a pause held by `pauser`. */
+int mp_group_pause_shot(int pauser);
 /* online_hud.c: greys the name over port n's damage (its console dropped mid-match). */
 void mp_slippi_hud_name_dropped(int port);
 /* online_hud.c: the name over port n's damage: 1 and `name` filled for a group's console, 0 for none (a CPU's port

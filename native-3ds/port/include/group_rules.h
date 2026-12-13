@@ -236,6 +236,10 @@ int gr_choose_opens_list(int listing, int reopened);
  * console shows them only while its own port holds the pause. Asked each time the legend is drawn, so a pause taken
  * later by someone else (the dropped pauser's pause ends, another port pauses) is asked about afresh. */
 int gr_pause_legend_shown(int group, int me, int pauser);
+/* Pause pictures (port/engine/pause_shot.c, its Z / SHOOT legend and the bottom screen's button): only the pauser takes
+ * them, so in a group only the console whose port holds the pause. `online`: a Slippi online match is running (a group
+ * match runs on one too); outside a group it has no pause, and no pictures. */
+int gr_pause_shot_allowed(int online, int group, int me, int pauser);
 
 /* ================= the results screen (results_rules.c) ================= */
 
